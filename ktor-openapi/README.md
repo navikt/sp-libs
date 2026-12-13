@@ -1,7 +1,7 @@
 # sp-libs - ktor-openapi
 
 Felles oppsett for å lage OpenAPI-specen fra Ktor-rutene, med Ktors egen OpenAPI-støtte
-(`ktor-server-routing-openapi`). Specen lages fra koden, slik [ADR 0017 i sas-meta](https://github.com/navikt/helse-sas-meta/blob/main/docs/adr/0017-spokelse-genererer-openapi-fra-koden.md)
+(`ktor-server-routing-openapi`). Specen lages fra koden, slik [ADR 0017 i sas-meta](https://github.com/navikt/sp-sas-meta/blob/main/docs/adr/0017-spokelse-genererer-openapi-fra-koden.md)
 beskriver.
 
 * **`configureOpenApi(tittel, versjon)`** — serverer specen på `/api/openapi.json` og Swagger UI på `/api/swagger`.
