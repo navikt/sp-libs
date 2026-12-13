@@ -4,12 +4,12 @@ plugins {
 }
 
 dependencies {
-    api(libs.sykepenger.libs.leader.election)
+    api(libs.sp.libs.leader.election)
     api(libs.tbd.libs.rapids.and.rivers.api)
-    implementation(libs.sykepenger.libs.logging)
+    implementation(libs.sp.libs.logging)
 
     testImplementation(kotlin("test"))
-    testImplementation(testFixtures(libs.sykepenger.libs.postgres))
-    testImplementation(libs.sykepenger.libs.testing)
+    testImplementation(testFixtures(libs.sp.libs.postgres))
+    testImplementation(libs.sp.libs.testing)
     testImplementation(libs.tbd.libs.rapids.and.rivers.test)
 }
