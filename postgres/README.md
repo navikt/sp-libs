@@ -1,4 +1,4 @@
-# sykepenger-libs - postgres
+# sp-libs - postgres
 
 Felles oppsett for Postgres i Nais-apper:
 
@@ -14,8 +14,8 @@ Felles oppsett for Postgres i Nais-apper:
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:postgres:<versjon>")
-    testImplementation(testFixtures("no.nav.sykepenger.libs:postgres:<versjon>"))
+    implementation("no.nav.sykepenger.libs:sp-libs-postgres:<versjon>")
+    testImplementation(testFixtures("no.nav.sykepenger.libs:sp-libs-postgres:<versjon>"))
 }
 ```
 

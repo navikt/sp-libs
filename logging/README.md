@@ -1,4 +1,4 @@
-# sykepenger-libs - logging
+# sp-libs - logging
 
 Felles loggoppsett og logghjelpere for sykepengetjenestene: et delt logback-oppsett som inkluderes fra classpath,
 Kotlin-funksjoner for å logge til både nav-logs og Team Logs, og MDC-hjelpere.
@@ -9,7 +9,7 @@ Kotlin-funksjoner for å logge til både nav-logs og Team Logs, og MDC-hjelpere.
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:logging:<version>")
+    implementation("no.nav.sykepenger.libs:sp-libs-logging:<version>")
 }
 ```
 

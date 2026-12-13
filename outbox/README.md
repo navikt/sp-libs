@@ -1,4 +1,4 @@
-# sykepenger-libs - outbox
+# sp-libs - outbox
 
 Lagrer meldinger til rapiden i samme transaksjon som resten av endringen, og publiserer dem fra poden som er leder.
 
@@ -6,12 +6,12 @@ Lagrer meldinger til rapiden i samme transaksjon som resten av endringen, og pub
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:outbox:<version>")
+    implementation("no.nav.sykepenger.libs:sp-libs-outbox:<version>")
 }
 ```
 
 Modulen tar med seg en publisert versjon av `leader-election` og API-et til rapids-and-rivers.
-Modulene fra sykepenger-libs publiseres uavhengig av hverandre og trenger ikke å ha samme versjonsnummer.
+Modulene fra sp-libs publiseres uavhengig av hverandre og trenger ikke å ha samme versjonsnummer.
 
 ## Skrive til outboxen
 

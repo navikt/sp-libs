@@ -1,4 +1,4 @@
-# sykepenger-libs - record-consumer
+# sp-libs - record-consumer
 
 `RapidsConnection.register` kjører en `RecordConsumer` fra [tbd-libs kafka](https://github.com/navikt/tbd-libs/blob/main/kafka/README.md) sammen med rapiden, for å lese en topic utenfor rapiden. Rapiden starter konsumenten når den er klar, stopper den når rapiden stopper, og stopper rapiden når konsumenten feiler.
 
@@ -27,6 +27,6 @@ rapidsConnection.register(
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:record-consumer:<versjon>")
+    implementation("no.nav.sykepenger.libs:sp-libs-record-consumer:<versjon>")
 }
 ```

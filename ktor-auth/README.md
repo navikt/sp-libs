@@ -1,4 +1,4 @@
-# sykepenger-libs - ktor-auth
+# sp-libs - ktor-auth
 
 Felles Ktor-oppsett for å autentisere saksbehandlere og apper med Azure AD-token (Entra ID):
 
@@ -22,7 +22,7 @@ Token uten `NAVident` eller `oid`, eller med et `groups`-claim som ikke er en li
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:ktor-auth:<versjon>")
+    implementation("no.nav.sykepenger.libs:sp-libs-ktor-auth:<versjon>")
 }
 ```
 

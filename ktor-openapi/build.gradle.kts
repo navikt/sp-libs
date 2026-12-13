@@ -1,5 +1,6 @@
 plugins {
-    id("no.nav.sykepenger.kotlin")
+    id("no.nav.sykepenger.gradle-plugins.kotlin")
+    id("no.nav.sykepenger.gradle-plugins.publishing")
     `java-test-fixtures`
 }
 

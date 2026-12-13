@@ -1,4 +1,4 @@
-# sykepenger-libs
+# sp-libs
 
 Fellesbiblioteker for sykepengetjenestene. Hver modul i dette repoet publiseres som sitt eget artefakt, slik at
 tjenestene kan ta i bruk akkurat de bibliotekene de trenger.
@@ -17,12 +17,13 @@ tjenestene kan ta i bruk akkurat de bibliotekene de trenger.
 | [`record-consumer`](record-consumer/README.md) | `RapidsConnection.register` som kjører en `RecordConsumer` fra tbd-libs sammen med rapiden |
 | [`testing`](testing/README.md)     | Hjelpemidler til testing - assertions og testdatagenerering                      |
 
+Hver modul publiseres som `no.nav.sykepenger.libs:sp-libs-<modul>`, for eksempel `no.nav.sykepenger.libs:sp-libs-logging`.
 Se den enkelte modulens README (linket til i tabellen over) for hvordan den brukes.
 
 ## Publisering
 
 Bibliotekene publiseres til
-[GitHub Package Registry](https://github.com/orgs/navikt/packages?repo_name=sykepenger-libs)
+[GitHub Package Registry](https://github.com/orgs/navikt/packages?repo_name=sp-libs)
 automatisk etter et vellykket bygg på `main`. Versjonsnummeret genereres fra byggetidspunktet på formen `ÅÅÅÅMMDD.TTMM`,
 f. eks. `20262808.1542`. Dette sikrer at nyere bygg alltid har høyere versjonsnummer.
 
@@ -41,7 +42,8 @@ samme versjonsnummer i en tjeneste.
 
 ## Legge til en ny modul
 
-1. Lag en katalog med modulnavnet, med en `build.gradle.kts` som bruker `no.nav.sykepenger.kotlin`-pluginen.
+1. Lag en katalog med modulnavnet, med en `build.gradle.kts` som bruker pluginene `no.nav.sykepenger.gradle-plugins.kotlin` og
+   `no.nav.sykepenger.gradle-plugins.publishing`.
 2. Legg modulen til i `include(...)` i `settings.gradle.kts`.
 3. Kopier `.github/workflows/main-logging.yml` til `.github/workflows/main-<modul>.yml`, og bytt ut `logging` med
    navnet på den nye modulen (i `name`, i `paths` og i `with.modul`).

@@ -1,4 +1,4 @@
-# sykepenger-libs - kafka-test
+# sp-libs - kafka-test
 
 `TestKafka` gir integrasjonstester en Kafka. Som standard startes en Kafka-testcontainer.
 
@@ -28,6 +28,6 @@ TEST_KAFKA_BOOTSTRAP_SERVERS=localhost:9092 ./gradlew test
 
 ```kotlin
 dependencies {
-    testImplementation("no.nav.sykepenger.libs:kafka-test:<versjon>")
+    testImplementation("no.nav.sykepenger.libs:sp-libs-kafka-test:<versjon>")
 }
 ```

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!--
-    Felles logback-oppsett for tjenester som bruker sykepenger-libs:logging.
+    Felles logback-oppsett for tjenester som bruker sp-libs-logging.
     Se logging/README.md for hvordan det tas i bruk, hvilke parametere som finnes,
     og hvordan oppsettet kan overstyres og utvides.
 -->

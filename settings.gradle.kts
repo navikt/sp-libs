@@ -1,4 +1,4 @@
-rootProject.name = "sykepenger-libs"
+rootProject.name = "sp-libs-parent"
 include(
     "kafka-test",
     "ktor-auth",

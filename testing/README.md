@@ -1,4 +1,4 @@
-# sykepenger-libs - testing
+# sp-libs - testing
 
 Hjelpemidler til bruk i tester:
 

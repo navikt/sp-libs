@@ -1,4 +1,4 @@
-# sykepenger-libs - leader-election
+# sp-libs - leader-election
 
 Følger leader-endringer fra Nais-elector over SSE med JDK-ens `HttpClient`.
 
@@ -6,7 +6,7 @@ Følger leader-endringer fra Nais-elector over SSE med JDK-ens `HttpClient`.
 
 ```kotlin
 dependencies {
-    implementation("no.nav.sykepenger.libs:leader-election:<version>")
+    implementation("no.nav.sykepenger.libs:sp-libs-leader-election:<version>")
 }
 ```
 

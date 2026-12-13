@@ -1,7 +1,7 @@
 [versions]
 flyway = "13.13.0"
 ktor = "3.6.2"
-sykepengerGradlePlugins = "20261209.1504"
+sykepengerGradlePlugins = "20261213.1315"
 tbd-libs = "20261210.0930"
 testcontainers = "2.0.5"
 
@@ -37,5 +37,6 @@ testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgr
 [bundles]
 
 [plugins]
-sykepenger-kotlin = { id = "no.nav.sykepenger.kotlin", version.ref = "sykepengerGradlePlugins" }
-sykepenger-root = { id = "no.nav.sykepenger.root", version.ref = "sykepengerGradlePlugins" }
+sykepenger-kotlin = { id = "no.nav.sykepenger.gradle-plugins.kotlin", version.ref = "sykepengerGradlePlugins" }
+sykepenger-publishing = { id = "no.nav.sykepenger.gradle-plugins.publishing", version.ref = "sykepengerGradlePlugins" }
+sykepenger-root = { id = "no.nav.sykepenger.gradle-plugins.root", version.ref = "sykepengerGradlePlugins" }
