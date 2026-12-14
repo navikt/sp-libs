@@ -1,7 +1,7 @@
 [versions]
 flyway = "13.13.0"
 ktor = "3.6.2"
-sykepengerGradlePlugins = "20261213.1315"
+sykepengerGradlePlugins = "20261214.0829"
 tbd-libs = "20261213.0952"
 testcontainers = "2.0.5"
 
@@ -21,11 +21,11 @@ logstash-logback-encoder = "net.logstash.logback:logstash-logback-encoder:9.0"
 mock-oauth2-server = "no.nav.security:mock-oauth2-server:7.0.2"
 postgresql = "org.postgresql:postgresql:42.7.15"
 slf4jApi = "org.slf4j:slf4j-api:2.0.20"
-sp-libs-kafka-test = "no.nav.sykepenger.libs:sp-libs-kafka-test:20261213.1329"
-sp-libs-leader-election = "no.nav.sykepenger.libs:sp-libs-leader-election:20261213.1329"
-sp-libs-logging = "no.nav.sykepenger.libs:sp-libs-logging:20261213.1329"
-sp-libs-postgres = "no.nav.sykepenger.libs:sp-libs-postgres:20261213.1329"
-sp-libs-testing = "no.nav.sykepenger.libs:sp-libs-testing:20261213.1329"
+sp-libs-kafka-test = "no.nav.sykepenger.libs:sp-libs-kafka-test:20261213.1335"
+sp-libs-leader-election = "no.nav.sykepenger.libs:sp-libs-leader-election:20261213.1335"
+sp-libs-logging = "no.nav.sykepenger.libs:sp-libs-logging:20261213.1335"
+sp-libs-postgres = "no.nav.sykepenger.libs:sp-libs-postgres:20261213.1335"
+sp-libs-testing = "no.nav.sykepenger.libs:sp-libs-testing:20261213.1335"
 tbd-libs-kafka = { module = "com.github.navikt.tbd-libs:kafka", version.ref = "tbd-libs" }
 tbd-libs-rapids-and-rivers = { module = "com.github.navikt.tbd-libs:rapids-and-rivers", version.ref = "tbd-libs" }
 tbd-libs-rapids-and-rivers-api = { module = "com.github.navikt.tbd-libs:rapids-and-rivers-api", version.ref = "tbd-libs" }
