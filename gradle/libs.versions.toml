@@ -8,7 +8,7 @@ testcontainers = "2.0.5"
 [libraries]
 flyway-database-postgresql = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
 hikaricp = "com.zaxxer:HikariCP:7.1.0"
-jackson3-bom = "tools.jackson:jackson-bom:3.3.0"
+jackson3-bom = "tools.jackson:jackson-bom:3.3.1"
 kafka-clients = "org.apache.kafka:kafka-clients:4.4.0"
 ktor-openapi-schema-reflect = { module = "io.ktor:ktor-openapi-schema-reflect", version.ref = "ktor" }
 ktor-server-auth-jwt = { module = "io.ktor:ktor-server-auth-jwt", version.ref = "ktor" }
