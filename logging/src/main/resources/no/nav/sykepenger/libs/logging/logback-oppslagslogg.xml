@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Oppslagslogg til ArcSight gjennom audit.nais. Se logging/README.md.
+    Sett OPPSLAGSLOGG_IDENT før include. Identen avgjør hvilken mappe loggene havner i hos ArcSight.
+-->
+<included>
+    <appender name="oppslagslogg" class="net.logstash.logback.appender.LogstashTcpSocketAppender">
+        <destination>${OPPSLAGSLOGG_DESTINATION:-audit.nais:6514}</destination>
+        <writeBufferSize>128000</writeBufferSize>
+        <encoder class="ch.qos.logback.classic.encoder.PatternLayoutEncoder">
+            <pattern>${HOSTNAME} ${OPPSLAGSLOGG_IDENT}: %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <logger name="oppslagslogg" level="INFO" additivity="false">
+        <appender-ref ref="oppslagslogg"/>
+    </logger>
+</included>

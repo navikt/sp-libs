@@ -5,6 +5,7 @@ import org.slf4j.LoggerFactory
 import org.slf4j.MDC
 import org.slf4j.MarkerFactory
 import tools.jackson.databind.JsonNode
+import java.time.Instant
 import kotlin.test.Test
 import kotlin.test.assertContentEquals
 import kotlin.test.assertEquals
@@ -38,6 +39,18 @@ class LoggrutingTest {
                 .asString()
                 .contains("noe gikk galt"),
         )
+    }
+
+    @Test
+    fun `en linje i oppslagsloggen havner verken i nav-logs eller team-logs`() {
+        val captured =
+            captureLogEvents {
+                Oppslagslogger(deviceProduct = "Spøkelse", name = "personoppslag")
+                    .logg("audit:access", Oppslagslogger.Severity.INFO, Instant.now(), suid = "X123456", duid = null)
+            }
+
+        assertEquals(emptyList(), captured.navLogs)
+        assertEquals(emptyList(), captured.teamLogs)
     }
 
     @Test

@@ -10,6 +10,7 @@ dependencies {
     api(libs.logstash.logback.encoder)
 
     testImplementation(kotlin("test"))
+    testImplementation(libs.sp.libs.testing)
     testImplementation(platform(libs.jackson3.bom))
     testImplementation("tools.jackson.module:jackson-module-kotlin")
 }

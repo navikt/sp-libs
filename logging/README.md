@@ -1,7 +1,7 @@
 # sp-libs - logging
 
 Felles loggoppsett og logghjelpere for sykepengetjenestene: et delt logback-oppsett som inkluderes fra classpath,
-Kotlin-funksjoner for å logge til både nav-logs og Team Logs, og MDC-hjelpere.
+Kotlin-funksjoner for å logge til både nav-logs og Team Logs, MDC-hjelpere og oppslagslogg til ArcSight.
 
 ## Hvordan bruker jeg dette?
 
@@ -157,3 +157,48 @@ og MDC-feltene likeså. Man trenger derfor ikke gjøre noe spesielt for å få m
 Kafka-klienten begge steder.
 
 Stacktracer regnes som mulig persondata, og skrives derfor aldri til nav-logs — uansett hvem som logger dem.
+
+### Oppslagslogg (auditlogging av oppslag)
+
+Oppslagsloggen er loggen over hvilke personopplysninger en saksbehandler har sett. Den sendes i CEF-format til ArcSight
+gjennom `audit.nais`. Se [Oppslagslogg på sikkerhet.nav.no](https://sikkerhet.nav.no/docs/sikker-utvikling/oppslagslogg/)
+for kravene og formatet.
+
+Oppsettet er en egen include, uavhengig av `logback-base.xml`. Sett identen før includen:
+
+```xml
+<configuration>
+    <property name="OPPSLAGSLOGG_IDENT" value="spokelse"/>
+    <include resource="no/nav/sykepenger/libs/logging/logback-oppslagslogg.xml"/>
+    <include resource="no/nav/sykepenger/libs/logging/logback-base.xml"/>
+</configuration>
+```
+
+Identen avgjør hvilken mappe loggene havner i hos ArcSight. Ikke bruk `${NAIS_APP_NAME}`, da flytter loggene seg hvis
+appen får nytt navn.
+
+| Parameter                  | Default           | Beskrivelse                                  |
+|----------------------------|-------------------|----------------------------------------------|
+| `OPPSLAGSLOGG_IDENT`       | (må settes)       | Identen loggene sendes med til ArcSight      |
+| `OPPSLAGSLOGG_DESTINATION` | `audit.nais:6514` | Mottakeren, kan overstyres for lokal testing |
+
+I koden bygger `Oppslagslogger` CEF-linja og sender den til loggeren `oppslagslogg`:
+
+```kotlin
+private val oppslagslogger = Oppslagslogger(deviceProduct = "Spøkelse", name = "personoppslag")
+
+oppslagslogger.logg(
+    eventClassId = "audit:access",
+    severity = Oppslagslogger.Severity.INFO,
+    end = Instant.now(),
+    suid = navIdent,
+    duid = fødselsnummer,
+)
+// CEF:0|Vedtaksløsning for sykepenger|Spøkelse|1.0|audit:access|personoppslag|INFO|end=... suid=... duid=...
+```
+
+Linja går bare til ArcSight, aldri til nav-logs eller Team Logs, også om includen mangler.
+
+Device Vendor er alltid `Vedtaksløsning for sykepenger`. Device Vendor og Device Product kan ikke endres uten at det
+avtales med Team Auditlogging ArcSight. Ekstra extension-felt, som `flexString1`, gis som par etter `duid`. Verdiene
+escapes etter CEF-standarden.
