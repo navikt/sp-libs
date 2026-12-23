@@ -13,10 +13,9 @@ class OppslagsloggerTest {
         val linje =
             Oppslagslogger(deviceProduct = "Spøkelse", name = "personoppslag").logg(
                 eventClassId = "audit:access",
-                severity = Oppslagslogger.Severity.INFO,
-                end = Instant.ofEpochMilli(1797937201123),
                 suid = "X123456",
                 duid = duid,
+                end = Instant.ofEpochMilli(1797937201123),
             )
 
         assertEquals(
@@ -77,10 +76,10 @@ class OppslagsloggerTest {
         ekstra: List<Pair<String, String>> = emptyList(),
     ) = Oppslagslogger(deviceProduct, name).logg(
         "audit:access",
-        severity,
-        Instant.ofEpochMilli(1797937201123),
         "X123456",
         duid,
         *ekstra.toTypedArray(),
+        severity = severity,
+        end = Instant.ofEpochMilli(1797937201123),
     )
 }

@@ -189,8 +189,6 @@ private val oppslagslogger = Oppslagslogger(deviceProduct = "Spøkelse", name = 
 
 oppslagslogger.logg(
     eventClassId = "audit:access",
-    severity = Oppslagslogger.Severity.INFO,
-    end = Instant.now(),
     suid = navIdent,
     duid = fødselsnummer,
 )
@@ -200,5 +198,5 @@ oppslagslogger.logg(
 Linja går bare til ArcSight, aldri til nav-logs eller Team Logs, også om includen mangler.
 
 Device Vendor er alltid `Vedtaksløsning for sykepenger`. Device Vendor og Device Product kan ikke endres uten at det
-avtales med Team Auditlogging ArcSight. Ekstra extension-felt, som `flexString1`, gis som par etter `duid`. Verdiene
-escapes etter CEF-standarden.
+avtales med Team Auditlogging ArcSight. `severity` er `INFO` og `end` er nå, hvis ikke annet er gitt. Ekstra
+extension-felt, som `flexString1`, gis som par etter `duid`. Verdiene escapes etter CEF-standarden.

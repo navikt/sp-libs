@@ -22,11 +22,11 @@ class Oppslagslogger(
     /** Sender linja til oppslagsloggen og returnerer den. */
     fun logg(
         eventClassId: String,
-        severity: Severity,
-        end: Instant,
         suid: String,
         duid: String?,
         vararg ekstra: Pair<String, String>,
+        severity: Severity = Severity.INFO,
+        end: Instant = Instant.now(),
     ): String {
         val linje = cefLinje(eventClassId, severity, end, suid, duid, ekstra.toList())
         logger
