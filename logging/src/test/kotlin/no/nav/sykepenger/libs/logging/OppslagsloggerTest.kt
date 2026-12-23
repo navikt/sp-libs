@@ -9,15 +9,14 @@ class OppslagsloggerTest {
     private val duid = lagIdentitetsnummer()
 
     @Test
-    fun `bygger CEF-linja med fast vendor, headeren og extension-feltene`() {
+    fun `logger og returnerer CEF-linja med fast vendor, headeren og extension-feltene`() {
         val linje =
-            Oppslagslogger(deviceProduct = "Spøkelse", name = "personoppslag").cefLinje(
+            Oppslagslogger(deviceProduct = "Spøkelse", name = "personoppslag").logg(
                 eventClassId = "audit:access",
                 severity = Oppslagslogger.Severity.INFO,
                 end = Instant.ofEpochMilli(1797937201123),
                 suid = "X123456",
                 duid = duid,
-                ekstra = emptyList(),
             )
 
         assertEquals(
@@ -76,12 +75,12 @@ class OppslagsloggerTest {
         severity: Oppslagslogger.Severity = Oppslagslogger.Severity.INFO,
         duid: String? = this.duid,
         ekstra: List<Pair<String, String>> = emptyList(),
-    ) = Oppslagslogger(deviceProduct, name).cefLinje(
-        eventClassId = "audit:access",
-        severity = severity,
-        end = Instant.ofEpochMilli(1797937201123),
-        suid = "X123456",
-        duid = duid,
-        ekstra = ekstra,
+    ) = Oppslagslogger(deviceProduct, name).logg(
+        "audit:access",
+        severity,
+        Instant.ofEpochMilli(1797937201123),
+        "X123456",
+        duid,
+        *ekstra.toTypedArray(),
     )
 }

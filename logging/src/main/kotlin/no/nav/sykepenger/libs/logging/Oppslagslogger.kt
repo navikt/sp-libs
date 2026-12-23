@@ -19,6 +19,7 @@ class Oppslagslogger(
         WARN(Level.WARN),
     }
 
+    /** Sender linja til oppslagsloggen og returnerer den. */
     fun logg(
         eventClassId: String,
         severity: Severity,
@@ -26,15 +27,17 @@ class Oppslagslogger(
         suid: String,
         duid: String?,
         vararg ekstra: Pair<String, String>,
-    ) {
+    ): String {
+        val linje = cefLinje(eventClassId, severity, end, suid, duid, ekstra.toList())
         logger
             .atLevel(severity.level)
             .addMarker(NOT_NAV_LOGS_MARKER)
             .addMarker(NOT_TEAM_LOGS_MARKER)
-            .log(cefLinje(eventClassId, severity, end, suid, duid, ekstra.toList()))
+            .log(linje)
+        return linje
     }
 
-    internal fun cefLinje(
+    private fun cefLinje(
         eventClassId: String,
         severity: Severity,
         end: Instant,
