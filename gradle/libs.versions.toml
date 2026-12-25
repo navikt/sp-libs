@@ -1,6 +1,6 @@
 [versions]
 flyway = "13.15.0"
-ktor = "3.6.2"
+ktor = "3.6.3"
 sykepengerGradlePlugins = "20261214.0829"
 tbd-libs = "20261213.0952"
 testcontainers = "2.0.5"
@@ -16,7 +16,7 @@ ktor-server-routing-openapi = { module = "io.ktor:ktor-server-routing-openapi", 
 ktor-server-swagger = { module = "io.ktor:ktor-server-swagger", version.ref = "ktor" }
 ktor-server-test-host = { module = "io.ktor:ktor-server-test-host", version.ref = "ktor" }
 kotlinx-coroutines-slf4j = "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:1.11.0"
-logback-classic = "ch.qos.logback:logback-classic:1.6.8"
+logback-classic = "ch.qos.logback:logback-classic:1.6.10"
 logstash-logback-encoder = "net.logstash.logback:logstash-logback-encoder:9.0"
 mock-oauth2-server = "no.nav.security:mock-oauth2-server:8.1.0"
 postgresql = "org.postgresql:postgresql:42.7.15"
